@@ -135,7 +135,7 @@ export const DATA = {
         name: "GitHub",
         url: "https://github.com/asamklorridaa",
         icon: Icons.github,
-        navbar: true,
+        navbar: false,
       },
       LinkedIn: {
         name: "LinkedIn",
@@ -165,7 +165,7 @@ export const DATA = {
         name: "Send Email",
         url: "mailto:fachriahsani86@gmail.com",
         icon: Icons.email,
-        navbar: true,
+        navbar: false,
       },
     },
   },
