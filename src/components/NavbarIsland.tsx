@@ -2,11 +2,15 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/navbar";
 
-export default function NavbarIsland() {
+type NavbarIslandProps = {
+  hidden?: boolean;
+};
+
+export default function NavbarIsland({ hidden = true }: NavbarIslandProps) {
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
       <TooltipProvider delayDuration={0}>
-        <Navbar />
+        <Navbar hidden={hidden} />
       </TooltipProvider>
     </ThemeProvider>
   );
