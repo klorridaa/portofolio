@@ -93,7 +93,7 @@ export const DATA = {
       issuer: "MKKS SMK Kabupaten Banyumas",
       date: "April 2026",
       description: "Meraih juara 2 pada kompetisi Cyber Security LKS Kabupaten Banyumas dengan kemampuan dalam penetration testing, analisis kerentanan sistem, dan pertahanan keamanan jaringan.",
-      pdf: "/certificate/lks-2-2026.pdf",
+      pdf: "https://drive.google.com/file/d/1ssgqXRA8_8l7IcWqrXj2_T0xrEJvs3AW/view",
       preview: "/certificate/lks-2-2026-preview.jpg",
     },
     {
@@ -101,7 +101,7 @@ export const DATA = {
       issuer: "MKKS SMK Kabupaten Banyumas",
       date: "Januari 2025",
       description: "Meraih juara 3 pada kompetisi Cyber Security LKS Kabupaten Banyumas dengan fokus pada dasar keamanan sistem, pertahanan jaringan, serta penanganan insiden keamanan.",
-      pdf: "/certificate/lks-3-2025.pdf",
+      pdf: "https://drive.google.com/file/d/1pzhMC7WWs87NakS4UOb8l3MJYYEBR8AV/view",
       preview: "/certificate/lks-3-2025-preview.jpg",
     },
     {
@@ -109,7 +109,7 @@ export const DATA = {
       issuer: "META4SEC and RedLimit",
       date: "November 2025",
       description: "Berhasil menjadi finalis Cyber Ops Clash 2025 dengan fokus pada operasi keamanan siber ofensif dan defensif, deteksi ancaman, serta simulasi serangan dunia nyata.",
-      pdf: "/certificate/cyber-ops-clash-2025.pdf",
+      pdf: "https://drive.google.com/file/d/1Wjh9Hy2na_aIVYgB25RJE4ad8JzYj3bi/view",
       preview: "/certificate/cyber-ops-clash-2025-preview.jpg",
     },
     {
@@ -117,7 +117,7 @@ export const DATA = {
       issuer: "Politeknik SSN",
       date: "Oktober 2025",
       description: "Berpartisipasi dalam kompetisi WRECK IT 2.0 yang berfokus pada tantangan keamanan siber praktis, eksploitasi sistem, dan teknik pertahanan keamanan.",
-      pdf: "/certificate/wreck-it-2.0-2025.pdf",
+      pdf: "https://drive.google.com/file/d/15hSj_55h3FsGHahsoOjlkQp7E8qrJXYh/view",
       preview: "/certificate/wreck-it-2.0-2025-preview.jpg",
     },
   ],

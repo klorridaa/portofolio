@@ -101,14 +101,14 @@ export default function CertifiedSection() {
                         size="sm"
                         className="transition-all duration-200 group-hover:bg-primary/90"
                       >
-                        <a
+                        {/* <a
                           href={certificate.pdf}
                           download={`${certificate.title}.pdf`}
                           aria-label={`Download ${certificate.title} certificate`}
                         >
                           <Download className="mr-2 h-4 w-4" />
                           Download PDF
-                        </a>
+                        </a> */}
                       </Button>
                       <Button
                         asChild
