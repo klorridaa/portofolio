@@ -80,11 +80,11 @@ export const DATA = {
     { name: "VirtualBox", icon: VirtualBox },
     { name: "Linux", icon: Linux }, 
   ],
-  navbar: [
-    { href: "/", icon: House, label: "Home" },
-    { href: "/blog", icon: Library, label: "Blog" },
-    { href: "/nextsol", icon: Rocket, label: "NextSol" },
-  ],
+  // navbar: [
+  //   { href: "/", icon: House, label: "Home" },
+  //   { href: "/blog", icon: Library, label: "Blog" },
+  //   { href: "/nextsol", icon: Rocket, label: "NextSol" },
+  // ],
   contact: {
     email: "fachriahsani86@gmail.com",
     tel: "+62 895-3419-36712",
