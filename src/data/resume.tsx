@@ -56,7 +56,7 @@ export const DATA = {
       heading: "My Recent Documentations",
     },
     contact: {
-      order: 9, enabled: true,
+      order: 9, enabled: false,
       label: "Contact",
       heading: "Get in Touch",
       text: "Ingin berkomunikasi? Kirim pesan langsung melalui Email atau WhatsApp yang tersedia.",
