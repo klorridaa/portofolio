@@ -159,7 +159,7 @@ export const DATA = {
       badges: [],
       location: "Remote",
       title: "Freelancer Design, Service, and Web Development",
-      logoUrl: "/public/nextsol/logo-primary.png",
+      logoUrl: "https://i.ibb.co.com/wb2q3bn/primary.png",
       start: "Mei 2026",
       end: "Present",
       description:
@@ -182,7 +182,7 @@ export const DATA = {
       badges: [],
       location: "Purwokerto, Indonesia",
       title: "Helpdesk Support",
-      logoUrl: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEjklEQVR4Ab2WA7QjSRiFa2zbtm3btu1O1rZtY2zbnmfbNrNPcaf2Vk5nt9LBJKM65wv+rvrvLTd5nBJWl8wGKvD2nXLk2RaIVgcJ4fUIxbdHcG1S/lkbWMnEJQNnw2o5rDcf+IAPQmqRiu6J1CEdw+qRg2g8lR9ixCsjdp8z8I28bWg9QtB2Pp5rpDo5oKHr4jXM7v+SGnuBilyv+iO5gTOw3Y74bFDG1fkrpJ4b0xRah1RHgjzWGN9xbM5Z/Hg5s4HfWJxLPpVvi/ozZeJRyFff3TkeyyVIAzXNxuqS1vhdwBtArCtBeddsztzzov+e1yU6xEazZ+4aeJVLUoT/9YPrmeOfsRgPelfXIg6KZKPzHdZM+UdZ5btlifqC3uidSmZAhxjbkhOBStYmC+J13RYPqU7Ko/FNPhlELiMWwcckRMTfBDkycRFsdbC7yoOWbJ3ZX4C1SUU09pOLuQMzCyrbER+I+HnUMeD7vjMDHlHt6tOEKcNpyvLZNHnZLJowcTCNbFPHVQNbZVPaGewGOt6kjbiwQyivEBTjIw/ujTMU5FNRr6cmUaQmk0hFnY7qc3Oo6tgBmjBpiDPxMiYYhOOZrRvwGyjCYubrFICRhC+KXYqGEN+rFJS6q2fPlplMJuoIY1kZzf/tOxrRoro9AyK4CDxAGf+MmUAszkZ8165dTSHupVQoKWP3r78aRK2WGv5RmTGq1VQURRsjxTcu08jWtV2dFhGcBs2te65QVIX4TYs4RqDoU2HnD/Fj+okRLWrQiGbVaOygzjTzdSXVpafYmFAdP0jDG1Z8mAENhJ8PtbMwCcRftYjjd4iwS2ALpiLwkSeKalePFl08Y20CI5O2ZaWznseAobwm3/v6IE/qeRoMtGdxdvuh0UZ7CSNb1aKlXvetTGiiI2hky5r2xE9i6zXEHWK/QHC9JM56v9HqQKpLqiJBkj0T8eMHsh1iMWBeH8kLp/4vLN2A9s4CuYGj0tBngYZ2juTlQLQx0aA8RuGe1Sjk/fQV33OPYO6kc2YgTDJwc+tW25NT2suHgc0o5H73mfWOuHXVIq4Dw4krBfOfJU3BUYd3Ay4UJPSSG8h660UrA2VB/hYDJVjt3V01kCKNwHVBEBzWQ8Lm8l2R+9VHVgZKfTz4KdDgWwWKzOBmROwumCyfgvuSgTSchE6vTphoyKaD3YBsDZTcuW59Hpw87MphlAEa8wa+4M6A5eQhJbi2+YV0bdTgrmlGjcbKQOargmu3pMzAcGCQDMRhFJq7sHCrvvr885cP7d6tS46N1el1OtFYUkJjB3R0JKoDPmAzqE/4smXLFpbwNjcKHlgLDk3gzqiOOrst9Rnvvf665vR331zHtHwj7ZiTYC/4BCxnr/cB1Z33qD8oYsmwKC1nghKj0Xb79u3lJZONwVIQwurwBhDLYXUJSgBOPC/gVpEENrJrWJa4BGSAFKBCTARy8TIwc+fOneSxinKnsjwSbbaMhCugbgGYK23fxy+LFy9mIzEYQ3wT6JwIa8BZCHclT6NAnI3GUPARuApCQBC4CN4EfdetW/dEtP4FLrXg7oD19okAAAAASUVORK5CYII=",
+      logoUrl: "https://media.licdn.com/dms/image/v2/C510BAQFdIDn-oq7OBA/company-logo_200_200/company-logo_200_200/0/1630595657073/pt_telkom_akses_logo?e=2147483647&v=beta&t=c29y_Y46YnFTAJGq1HZbt4CW_TbuMX3xUIIhy0fqS80",
       start: "April 2026",
       end: "Mei 2026",
       description:
