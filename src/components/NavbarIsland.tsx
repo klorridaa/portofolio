@@ -6,7 +6,7 @@ type NavbarIslandProps = {
   hidden?: boolean;
 };
 
-export default function NavbarIsland({ hidden = true }: NavbarIslandProps) {
+export default function NavbarIsland({ hidden = false }: NavbarIslandProps) {
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
       <TooltipProvider delayDuration={0}>
