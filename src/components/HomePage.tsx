@@ -4,6 +4,7 @@ import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import Markdown from "react-markdown";
+import CertifiedSection from "@/components/section/certified-section";
 import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import PhotosSection from "@/components/section/photos-section";
@@ -124,6 +125,13 @@ const sectionComponents: Record<string, React.ReactNode> = {
     <section id="projects">
       <BlurFade delay={BLUR_FADE_DELAY * 11}>
         <ProjectsSection />
+      </BlurFade>
+    </section>
+  ),
+  certified: (
+    <section id="certified">
+      <BlurFade delay={BLUR_FADE_DELAY * 12}>
+        <CertifiedSection />
       </BlurFade>
     </section>
   ),

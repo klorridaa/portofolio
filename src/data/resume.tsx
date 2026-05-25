@@ -38,6 +38,12 @@ export const DATA = {
       heading: "Check out my latest work",
       text: "I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.",
     },
+    certified: {
+      order: 6, enabled: true,
+      label: "Certificates",
+      heading: "Professional Certifications",
+      text: "Professional certifications, achievements, and completed learning programs.",
+    },
 
     hackathons: {
       order: 7, enabled: false,
@@ -80,6 +86,42 @@ export const DATA = {
     { name: "VirtualBox", icon: VirtualBox },
     { name: "Linux", icon: Linux }, 
   ],
+  
+  certificates: [
+    {
+      title: "Juara 2 LKS Cyber Security Kabupaten Banyumas",
+      issuer: "MKKS SMK Kabupaten Banyumas",
+      date: "April 2026",
+      description: "Meraih juara 2 pada kompetisi Cyber Security LKS Kabupaten Banyumas dengan kemampuan dalam penetration testing, analisis kerentanan sistem, dan pertahanan keamanan jaringan.",
+      pdf: "/certificate/lks-2-2026.pdf",
+      preview: "/certificate/lks-2-2026-preview.jpg",
+    },
+    {
+      title: "Juara 3 LKS Cyber Security Kabupaten Banyumas",
+      issuer: "MKKS SMK Kabupaten Banyumas",
+      date: "Januari 2025",
+      description: "Meraih juara 3 pada kompetisi Cyber Security LKS Kabupaten Banyumas dengan fokus pada dasar keamanan sistem, pertahanan jaringan, serta penanganan insiden keamanan.",
+      pdf: "/certificate/lks-3-2025.pdf",
+      preview: "/certificate/lks-3-2025-preview.jpg",
+    },
+    {
+      title: "Finalis Cyber Ops Clash 2025",
+      issuer: "META4SEC and RedLimit",
+      date: "November 2025",
+      description: "Berhasil menjadi finalis Cyber Ops Clash 2025 dengan fokus pada operasi keamanan siber ofensif dan defensif, deteksi ancaman, serta simulasi serangan dunia nyata.",
+      pdf: "/certificate/cyber-ops-clash-2025.pdf",
+      preview: "/certificate/cyber-ops-clash-2025-preview.jpg",
+    },
+    {
+      title: "Participant WRECK IT 2.0 2025",
+      issuer: "Politeknik SSN",
+      date: "Oktober 2025",
+      description: "Berpartisipasi dalam kompetisi WRECK IT 2.0 yang berfokus pada tantangan keamanan siber praktis, eksploitasi sistem, dan teknik pertahanan keamanan.",
+      pdf: "/certificate/wreck-it-2.0-2025.pdf",
+      preview: "/certificate/wreck-it-2.0-2025-preview.jpg",
+    },
+  ],
+
   navbar: [
     { href: "/", icon: House, label: "Home" },
     { href: "/blog", icon: Library, label: "Blog" },
