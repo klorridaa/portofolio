@@ -22,7 +22,8 @@ const prettyCodeOptions = {
 // https://astro.build/config
 export default defineConfig({
   site: CONFIG.site.url,
-  output: 'server',
+  base: "/",
+  output: 'static',
 
   adapter: vercel(),
 
