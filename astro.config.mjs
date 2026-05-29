@@ -29,6 +29,14 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    resolve: {
+      alias: {
+        '@': new URL('./src', import.meta.url).pathname,
+      },
+    },
+    ssr: {
+      external: ['@tailwindcss/vite'],
+    },
   },
 
   integrations: [
