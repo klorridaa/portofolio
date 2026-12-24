@@ -54,11 +54,13 @@ export default function Navbar({ hidden }: NavbarProps) {
           .map(([name, social], index) => {
             const isExternal = social.url.startsWith("http");
             const IconComponent = social.icon;
+            const ariaLabel = name === "WhatsApp" ? "Chat WhatsApp" : name;
             return (
               <Tooltip key={`social-${name}-${index}`}>
                 <TooltipTrigger asChild>
                   <a
                     href={social.url}
+                    aria-label={ariaLabel}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                   >

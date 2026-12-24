@@ -3,9 +3,9 @@ export const CONFIG = {
   // Site Settings
   // ---------------------------------------------------------------------------
   site: {
-    url: "https://asamklorridaa.vercel.app",
+    url: "https://klorridaa.cc.cd",
     // baseUrl: "/portofolio/",
-    locale: "en_US",
+    locale: "id_ID",
     twitterHandle: "@asamklorridaa",
   },
 

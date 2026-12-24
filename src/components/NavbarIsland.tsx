@@ -8,7 +8,7 @@ type NavbarIslandProps = {
 
 export default function NavbarIsland({ hidden = false }: NavbarIslandProps) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <TooltipProvider delayDuration={0}>
         <Navbar hidden={hidden} />
       </TooltipProvider>

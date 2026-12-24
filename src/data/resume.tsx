@@ -17,15 +17,16 @@ import { VirtualBox } from "@/components/ui/svgs/virtualbox";
 import { Linux } from "@/components/ui/svgs/linux";
 
 export const DATA = {
-  name: "Fachri Ahsani - Cyber Security Engineer",
+  name: "Fachri Ahsani",
   initials: "FA",
-  url: "https://asamklorridaa.vercel.app",
+  url: "https://klorridaa.cc.cd",
   location: "Banyumas, Indonesia",
   locationLink: "https://www.google.com/maps/place/banyumas",
   description:
-    "Lulusan SMK Jurusan Teknik Komputer dan Jaringan dengan pengalaman di bidang IT Support, Networking, Cyber Security, serta Digital Media.",
+    "Cyber Security Engineer — lulusan SMK Jurusan Teknik Komputer dan Jaringan dengan pengalaman di bidang IT Support, Networking, Cyber Security, serta Digital Media.",
   summary:
-    "Saya adalah lulusan [SMK Muhammadiyah 1 Ajibarang](https://smkmuh1ajb.sch.id/) jurusan [Teknik Komputer dan Jaringan](https://smkmuh1ajb.sch.id/kompetensi-keahlian/teknik-komputer-dan-jaringan/) yang memiliki pengalaman dalam troubleshooting komputer dan jaringan, desain visual, serta pengelolaan media digital. Saya memiliki minat besar dalam bidang teknologi, keamanan siber, dan pengembangan kreatif digital, serta mampu bekerja secara individu maupun dalam tim dengan kemampuan belajar yang cepat.",  avatarUrl: "/fachri.png",
+    "Saya adalah lulusan [SMK Muhammadiyah 1 Ajibarang](https://smkmuh1ajb.sch.id/) jurusan [Teknik Komputer dan Jaringan](https://smkmuh1ajb.sch.id/kompetensi-keahlian/teknik-komputer-dan-jaringan/) yang memiliki pengalaman dalam troubleshooting komputer dan jaringan, desain visual, serta pengelolaan media digital. Saya memiliki minat besar dalam bidang teknologi, keamanan siber, dan pengembangan kreatif digital, serta mampu bekerja secara individu maupun dalam tim dengan kemampuan belajar yang cepat.",
+  avatarUrl: "/fachri.png",
   ogImage: "/og_image.png",
   sections: {
     about: { order: 1, enabled: true, heading: "About" },
@@ -197,7 +198,7 @@ export const DATA = {
     // },
     {
       company: "NextSol",
-      href: "https://asamklorridaa.vercel.app/nextsol",
+      href: "https://klorridaa.cc.cd/nextsol",
       badges: [],
       location: "Remote",
       title: "Freelancer Design, Service, and Web Development",
@@ -205,7 +206,8 @@ export const DATA = {
       start: "Mei 2026",
       end: "Present",
       description:
-        "Menjalankan layanan freelance di bidang desain grafis, instalasi dan perbaikan perangkat, serta pengembangan website. Mengerjakan pembuatan landing page, portfolio website, desain branding digital, dan layanan teknis komputer dengan fokus pada tampilan modern, performa, dan pengalaman pengguna.",    },
+        "Menjalankan layanan freelance di bidang desain grafis, instalasi dan perbaikan perangkat, serta pengembangan website. Mengerjakan pembuatan landing page, portfolio website, desain branding digital, dan layanan teknis komputer dengan fokus pada tampilan modern, performa, dan pengalaman pengguna.",
+    },
     {
       company: "CV Karya Purabaya",
       href: "https://www.karyapurabaya.co.id/",

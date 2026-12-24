@@ -29,6 +29,7 @@ const slug = post.id;
 
 const { Content } = await render(post);
 
+const postUrl = new URL(`/blog/${slug}/`, Astro.site ?? DATA.url).toString();
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -39,9 +40,9 @@ const jsonLd = JSON.stringify({
   image: image
     ? image.startsWith("http")
       ? image
-      : `${DATA.url}${image}`
-    : `${DATA.url}/og_image.png`,
-  url: `${DATA.url}/blog/${slug}`,
+      : new URL(image, Astro.site ?? DATA.url).toString()
+    : new URL("/og_image.png", Astro.site ?? DATA.url).toString(),
+  url: postUrl,
   author: {
     "@type": "Person",
     name: DATA.name,
@@ -53,7 +54,7 @@ const jsonLd = JSON.stringify({
   title={title}
   description={summary}
   image={image}
-  canonicalURL={`${DATA.url}/blog/${slug}`}
+  canonicalURL={postUrl}
 >
   <section id="blog">
     <script is:inline type="application/ld+json" set:html={jsonLd} />
