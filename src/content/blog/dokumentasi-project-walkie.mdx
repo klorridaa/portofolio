@@ -1,0 +1,108 @@
+---
+title: "Dokumentasi Project Walkie: Panggilan Suara WebRTC Dua Perangkat dengan Kode 4 Karakter"
+publishedAt: "2026-12-25"
+author: "Fachri Ahsani"
+summary: "Walkie adalah aplikasi panggilan suara ala walkie-talkie di browser untuk dua perangkat. Cukup bagikan kode 4 karakter, langsung tersambung lewat WebRTC tanpa daftar dan tanpa backend."
+---
+
+Pernah kepikiran pengin ngobrol cepat dengan teman atau keluarga tanpa harus buka WhatsApp, telepon biasa, atau instal aplikasi tambahan? Dari ide sederhana itu saya membuat **Walkie**, aplikasi panggilan suara langsung di browser yang bekerja ala walkie-talkie untuk dua perangkat.
+
+Cukup buka websitenya di dua perangkat, bagikan kode 4 karakter, dan percakapan langsung tersambung. Tidak perlu daftar akun, tidak perlu install aplikasi, dan tidak ada server audio sendiri — suara mengalir langsung peer-to-peer antar perangkat.
+
+- **Demo online:** https://klorridaa.github.io/walkie/
+- **Repository GitHub:** https://github.com/klorridaa/walkie
+
+## Kenapa Membuat Walkie?
+
+Komunikasi cepat untuk urusan singkat sering kali terasa ribet: harus buka aplikasi chat, cari kontak, atau melakukan panggilan telepon yang butuh nomor. Walkie mencoba menyederhanakan itu menjadi satu alur:
+
+1. Buka halaman di perangkat A dan perangkat B.
+2. Bagikan kode 4 karakter dari salah satu perangkat.
+3. Perangkat lain memasukkan kode tersebut, lalu keduanya otomatis terhubung.
+
+Selain itu, project ini juga jadi sarana belajar **WebRTC** secara langsung: bagaimana membangun koneksi peer-to-peer, menangani handshake, mengelola audio mikrofon, sampai mendeteksi kualitas sinyal dari browser.
+
+## Tech Stack
+
+- **Next.js 16 (App Router)** — framework web dengan static export (`output: "export"`).
+- **React 19 + TypeScript** — UI dan logika aplikasi yang type-safe.
+- **PeerJS** — memanfaatkan cloud PeerJS (STUN/TURN gratis) sebagai server sinyal tanpa backend sendiri.
+- **WebRTC** — jalur audio peer-to-peer antar dua perangkat.
+- **Web Audio API (`AnalyserNode`)** — membaca intensitas suara untuk animasi spektrum.
+- **GitHub Pages** — hosting statis melalui workflow GitHub Actions.
+
+## Fitur Utama
+
+- **Kode acak 4 karakter** per perangkat, tanpa karakter ambigu seperti `0/O/1/l/I`, dan bisa disalin cukup dengan mengetuk kode.
+- **Satu arah inisiasi** — cukup satu perangkat yang memasukkan kode lawan; perangkat lain otomatis menerima panggilan tanpa tombol terima.
+- **Audio WebRTC peer-to-peer** lewat PeerJS cloud, tanpa server audio sendiri.
+- **Mute** — mikrofon aktif saat panggilan tersambung dan bisa dimatikan kapan saja.
+- **Status koneksi jelas** — menunggu, menghubungkan, terhubung, menyambung ulang, atau terputus, lengkap dengan timer durasi panggilan.
+- **Sambung ulang otomatis** sampai 30 detik jika koneksi putus; hanya perangkat pemanggil yang mencoba ulang, kode tidak berubah, dan timer berlanjut setelah tersambung kembali.
+- **Indikator sinyal** Baik / Sedang / Buruk yang dihitung dari `RTCPeerConnection.getStats()` (latensi, packet loss, jitter) dan diperbarui tiap 2 detik.
+- **Spektrum 5 batang** yang bergerak mengikuti suara lawan.
+- **Tombol Speaker** memakai `setSinkId` bila browser mendukung; jika tidak, tombol dinonaktifkan dengan keterangan.
+- **Tutup panggilan** mengembalikan kedua perangkat ke layar awal tanpa sambung ulang.
+- **Pesan error yang jelas** untuk kode salah/tidak ditemukan, izin mikrofon ditolak, atau lawan sedang menelepon.
+- **Desain gelap mobile-first** dengan aksen mint.
+
+## Cara Kerja Singkat
+
+1. Tiap perangkat membuka koneksi PeerJS dengan ID `walkie-<KODE>`.
+2. Perangkat pemanggil membuka DataConnection ke lawan dan mengirim `call-request`.
+3. Jika lawan tersedia, ia membalas `ready`, lalu pemanggil melakukan `peer.call()` audio dan lawan menjawab otomatis (`call.answer()`).
+4. Jika lawan sedang sibuk, ia membalas `busy`. Jika kode tidak ditemukan, PeerJS memunculkan `peer-unavailable`.
+5. Saat koneksi terputus, pemanggil mengulang percobaan tiap ±3 detik sampai 30 detik, sementara lawan menunggu panggilan ulang. Jika tetap gagal, kedua sisi kembali ke layar awal dengan pesan yang jelas.
+
+Struktur kode utamanya:
+
+| Berkas | Peran |
+| --- | --- |
+| `lib/voice-call-controller.ts` | State machine panggilan: registrasi PeerJS, handshake data channel, panggilan media, sambung ulang, pemantauan sinyal. |
+| `hooks/use-voice-call.ts` | Hook React yang menghubungkan controller ke state UI. |
+| `lib/signal.ts` | Ekstraksi & klasifikasi metrik `getStats()`. |
+| `lib/code.ts` | Pembuatan kode acak (rejection sampling), normalisasi input, validasi. |
+| `components/` | Layar awal, layar panggilan, dan spektrum suara. |
+| `app/` | Layout, halaman, gaya global, ikon (Next.js App Router). |
+
+## Cara Pakai
+
+1. Buka aplikasi di dua perangkat (HP atau laptop) lewat HTTPS: https://klorridaa.github.io/walkie/
+2. Perangkat A menyalin kode 4 karakternya lalu mengirimkannya ke perangkat B (atau sebaliknya).
+3. Perangkat B mengetik kode tersebut di kolom **Kode lawan** lalu menekan **Hubungkan**.
+4. Perangkat A otomatis berpindah ke layar panggilan; izinkan akses mikrofon bila diminta. Begitu juga perangkat B.
+5. Bicara bergantian; spektrum bergerak mengikuti suara lawan. Gunakan **Mute**, **Speaker**, atau **Tutup**.
+
+> Kamera, mikrofon, dan clipboard hanya aktif di `localhost` atau HTTPS.
+
+## Menjalankan Secara Lokal
+
+```bash
+git clone https://github.com/klorridaa/walkie.git
+cd walkie
+npm ci
+npm run dev
+# buka http://localhost:3000/walkie/
+```
+
+Skrip lain yang tersedia:
+
+```bash
+npm run lint       # ESLint
+npm run typecheck  # TypeScript
+npm run build      # ekspor statis ke ./out
+```
+
+Build memakai `output: "export"` dengan `basePath` dan `assetPrefix` `/walkie` (lihat `next.config.ts`), sehingga hasil `out/` bisa di-host di subpath bernama `/walkie`, termasuk GitHub Pages. Workflow `.github/workflows/deploy.yml` otomatis menjalankan lint, typecheck, build, dan deploy ke GitHub Pages setiap push ke `main`.
+
+## Catatan Teknis
+
+- **Koneksi:** PeerJS cloud dipakai sebagai server sinyal; audio mengalir langsung antar perangkat (P2P). Jaringan dengan NAT sangat ketat dapat mengandalkan TURN bawaan PeerJS cloud, sehingga kualitas bergantung pada jaringan tersebut.
+- **Browser:** didukung Chrome, Edge, Firefox, dan Safari versi terbaru. `setSinkId` paling lengkap di Chromium; di browser tanpa dukungan, tombol Speaker nonaktif.
+- **Izin mikrofon:** diminta saat memulai/menerima panggilan. Jika ditolak, aplikasi menampilkan pesan dan kembali ke layar awal.
+- **Kode:** bersifat sementara dan acak per pemuatan halaman; kode bisa berubah bila terjadi bentrok ID saat registrasi.
+
+---
+
+**Repository:** https://github.com/klorridaa/walkie  
+**Demo:** https://klorridaa.github.io/walkie/
