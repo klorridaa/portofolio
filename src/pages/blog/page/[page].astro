@@ -1,0 +1,33 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import BlogList from "@/components/BlogList";
+import { BLOG_PAGE_SIZE, getBlogPageData, getSortedBlogPosts } from "@/lib/blog";
+
+export async function getStaticPaths() {
+  const sortedPosts = await getSortedBlogPosts();
+  const totalPages = Math.ceil(sortedPosts.length / BLOG_PAGE_SIZE);
+  const paths = [];
+
+  for (let page = 2; page <= totalPages; page++) {
+    paths.push({ params: { page: String(page) } });
+  }
+
+  return paths;
+}
+
+const pageNumber = Number(Astro.params.page);
+const { posts, allPostsCount, pagination, pageSize } = await getBlogPageData(pageNumber);
+---
+
+<Layout
+  title={`Blog — Page ${pagination.page}`}
+  description="Refleksi pribadi saya tentang Cyber Security, kehidupan, dan topik lainnya."
+>
+  <BlogList
+    client:load
+    posts={posts}
+    allPostsCount={allPostsCount}
+    pagination={pagination}
+    pageSize={pageSize}
+  />
+</Layout>
