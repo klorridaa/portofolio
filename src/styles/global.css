@@ -728,6 +728,7 @@ a {
   overflow-x: auto;
   overflow-y: hidden;
   padding-bottom: 10px;
+  direction: rtl;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
@@ -750,6 +751,7 @@ a {
   display: block;
   width: 100%;
   height: auto;
+  direction: ltr;
 }
 
 .contrib-cell {
