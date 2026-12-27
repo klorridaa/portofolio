@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { House, Library, Rocket } from "lucide-react";
+import { House, Library } from "lucide-react";
 import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
 import { Nodejs } from "@/components/ui/svgs/nodejs";
 import { Python } from "@/components/ui/svgs/python";
@@ -126,7 +126,6 @@ export const DATA = {
   navbar: [
     { href: "/", icon: House, label: "Home" },
     { href: "/blog", icon: Library, label: "Blog" },
-    { href: "/nextsol", icon: Rocket, label: "NextSol" },
   ],
   contact: {
     email: "fachriahsani86@gmail.com",
@@ -196,18 +195,6 @@ export const DATA = {
     //   description:
     //     "Worked on the Payments Infrastructure team. Built an internal load-testing framework in Go that reduced regression testing time by 60%. Contributed to the migration of legacy billing logic to a new event-driven architecture using Kafka.",
     // },
-    {
-      company: "NextSol",
-      href: "https://klorridaa.cc.cd/nextsol",
-      badges: [],
-      location: "Remote",
-      title: "Freelancer Design, Service, and Web Development",
-      logoUrl: "https://i.ibb.co.com/wb2q3bn/primary.png",
-      start: "Mei 2026",
-      end: "Present",
-      description:
-        "Menjalankan layanan freelance di bidang desain grafis, instalasi dan perbaikan perangkat, serta pengembangan website. Mengerjakan pembuatan landing page, portfolio website, desain branding digital, dan layanan teknis komputer dengan fokus pada tampilan modern, performa, dan pengalaman pengguna.",
-    },
     {
       company: "CV Karya Purabaya",
       href: "https://www.karyapurabaya.co.id/",
