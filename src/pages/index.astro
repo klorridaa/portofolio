@@ -120,23 +120,25 @@ const jsonLd = JSON.stringify({
         </div>
       </header>
 
-      <div class="field-list">
+      <div class="field-grid">
         {
           DATA.fields.map((field) => (
-            <article class="field-row">
-              <div class="field-key">
-                <span class="field-code mono">{field.code}/</span>
-                <h3>{field.name}</h3>
+            <article class="field-card">
+              <div class="field-top mono">
+                <span>{field.code}/</span>
+                <span class="field-status">Bukti</span>
               </div>
-              <div class="field-main">
-                <p class="field-line">{field.line}</p>
-                <ul class="tag-list" aria-label={`Tools ${field.name}`}>
-                  {field.tools.map((tool) => (
-                    <li class="tag mono">{tool}</li>
-                  ))}
-                </ul>
+              <h3>{field.name}</h3>
+              <p class="field-summary">{field.line}</p>
+              <ul class="tag-list" aria-label={`Tools ${field.name}`}>
+                {field.tools.map((tool) => (
+                  <li class="tag mono">{tool}</li>
+                ))}
+              </ul>
+              <div class="field-meta mono">
+                <span>{field.tools.length} tools · {field.proof.length} bukti</span>
               </div>
-              <ul class="field-proof" aria-label={`Bukti ${field.name}`}>
+              <ul class="field-links" aria-label={`Bukti ${field.name}`}>
                 {field.proof.map((item) => (
                   <li>
                     <a
