@@ -54,8 +54,8 @@ export const DATA = {
       line: "Perakitan, perbaikan, dan troubleshooting komputer serta jaringan.",
       tools: ["Cisco", "MikroTik", "VMware", "VirtualBox", "Microsoft Office"],
       proof: [
-        { label: "PKL — mengajar dan melatih siswa SMK serta pelanggan kursus", href: "#tentang" },
-        { label: "Helpdesk Support — troubleshooting jaringan di Telkom Akses", href: "#tentang" },
+        { label: "PKL — mengajar dan melatih siswa SMK serta pelanggan kursus", href: "#experience" },
+        { label: "Helpdesk Support — troubleshooting jaringan di Telkom Akses", href: "#experience" },
       ],
     },
     {
@@ -65,7 +65,7 @@ export const DATA = {
       tools: ["Cisco", "MikroTik", "VoIP / IP Phone"],
       proof: [
         { label: "Writeup: Setting VoIP di Cisco Packet Tracer", href: "/blog/tutorial-setting-voip-cisco/" },
-        { label: "LKS Cyber Security Kabupaten Banyumas — Juara 2 (2026) & Juara 3 (2025)", href: "#tentang" },
+        { label: "LKS Cyber Security Kabupaten Banyumas — Juara 2 (2026) & Juara 3 (2025)", href: "#experience" },
       ],
     },
     {
@@ -74,8 +74,8 @@ export const DATA = {
       line: "Keamanan sistem dan jaringan lewat kompetisi, latihan CTF, dan laboratorium pribadi.",
       tools: ["Linux", "VMware", "VirtualBox"],
       proof: [
-        { label: "LKS Cyber Security Kabupaten Banyumas — Juara 2 (2026) & Juara 3 (2025)", href: "#tentang" },
-        { label: "Finalis Cyber Ops Clash 2025", href: "#tentang" },
+        { label: "LKS Cyber Security Kabupaten Banyumas — Juara 2 (2026) & Juara 3 (2025)", href: "#experience" },
+        { label: "Finalis Cyber Ops Clash 2025", href: "#experience" },
         { label: "Klorridaa CTF — lab latihan CTF pribadi", href: "https://hack.klorridaa.cc.cd" },
       ],
     },
@@ -96,7 +96,7 @@ export const DATA = {
       line: "Desain visual, branding, dan pengelolaan media digital.",
       tools: ["Canva", "Affinity", "Figma"],
       proof: [
-        { label: "Dokumentasi kegiatan (kompetisi & PKL)", href: "#tentang" },
+        { label: "Dokumentasi kegiatan (kompetisi & PKL)", href: "#photos" },
       ],
     },
   ],
@@ -144,7 +144,7 @@ export const DATA = {
       kind: "Situs statis",
       href: "https://github.com/klorridaa/portofolio",
       links: [{ label: "Repo GitHub", href: "https://github.com/klorridaa/portofolio" }],
-      summary: "Halaman statis Astro dengan JavaScript minimal untuk menu, penanda bagian aktif, dan animasi judul.",
+      summary: "Halaman statis Astro tanpa framework UI, satu font grotesk, satu font monospace, dan JavaScript minim.",
       fields: ["web"],
       tools: ["Astro", "TypeScript", "MDX"],
       status: "Aktif",
