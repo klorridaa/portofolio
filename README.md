@@ -28,6 +28,16 @@ Portofolio pribadi Fachri Ahsani — cyber security, CTF, dan web. Dibangun deng
 | `pnpm preview` | Preview hasil build lokal |
 | `pnpm check` | Cek tipe dan file Astro |
 
+## Kontribusi GitHub
+
+- Data kalender kontribusi diambil saat build lewat GitHub GraphQL API oleh `scripts/fetch-contributions.mjs`.
+- Hasil disimpan di `src/data/github-contributions.json` sebagai cache data terakhir.
+- Token dibaca dari environment `GITHUB_TOKEN` atau `GH_TOKEN` (tidak pernah ditulis ke kode, hasil build, atau log).
+- Username dibaca dari `GITHUB_USERNAME` / `GH_USERNAME`, default `klorridaa`.
+- Jika token tidak ada atau pengambilan gagal, build tetap jalan memakai cache terakhir.
+- Workflow `.github/workflows/deploy.yml` berjalan harian (01:23 UTC) untuk refresh data, build ulang, dan deploy.
+- Opsional: buat classic PAT dengan scope `read:user`, simpan sebagai secret `GH_CONTRIBUTIONS_TOKEN`. Tanpa itu, workflow memakai `GITHUB_TOKEN` bawaan Actions.
+
 ## Deployment (Cloudflare Pages)
 
 Project ini dikonfigurasi untuk **static output** (`output: "static"`) dengan domain kanonik `https://klorridaa.cc.cd/`.

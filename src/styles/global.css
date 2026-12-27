@@ -29,6 +29,11 @@
   --accent-strong: #ff8748;
   --accent-ink: #080a0c;
   --accent-wash: rgba(255, 107, 26, 0.08);
+  --contrib-0: #1a2429;
+  --contrib-1: #5c260d;
+  --contrib-2: #9c3a0c;
+  --contrib-3: #de550f;
+  --contrib-4: #ff8a3d;
   --max: 1180px;
   --pad: clamp(20px, 5vw, 56px);
   --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
@@ -639,6 +644,200 @@ a {
 .field-proof a:hover {
   color: var(--accent-strong);
   text-decoration-color: var(--accent);
+}
+
+/* Kontribusi GitHub */
+
+.contrib-panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.contrib-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 28px;
+  align-items: end;
+  margin-bottom: 18px;
+}
+
+.contrib-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+}
+
+.contrib-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.contrib-num {
+  color: var(--text);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.contrib-stat:first-child .contrib-num {
+  color: var(--accent);
+}
+
+.contrib-label {
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.contrib-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.contrib-meta a {
+  color: var(--text-soft);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 107, 26, 0.45);
+  text-underline-offset: 3px;
+}
+
+.contrib-meta a:hover {
+  color: var(--accent-strong);
+}
+
+.contrib-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--faint);
+  font-size: 0.66rem;
+}
+
+.contrib-viewport {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 10px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--surface);
+}
+
+.contrib-viewport::-webkit-scrollbar {
+  height: 8px;
+}
+
+.contrib-viewport::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+.contrib-viewport::-webkit-scrollbar-thumb {
+  background: var(--accent);
+}
+
+.contrib-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contrib-cell {
+  opacity: 0;
+  animation: contrib-cell-in 0.18s steps(2, end) forwards;
+  animation-delay: calc(var(--scan, 0) * 1s);
+}
+
+.contrib-cell[data-level="0"] {
+  fill: var(--contrib-0);
+}
+
+.contrib-cell[data-level="1"] {
+  fill: var(--contrib-1);
+}
+
+.contrib-cell[data-level="2"] {
+  fill: var(--contrib-2);
+}
+
+.contrib-cell[data-level="3"] {
+  fill: var(--contrib-3);
+}
+
+.contrib-cell[data-level="4"] {
+  fill: var(--contrib-4);
+}
+
+@keyframes contrib-cell-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.contrib-month,
+.contrib-weekday {
+  fill: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.contrib-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-top: 6px;
+  color: var(--faint);
+  font-size: 0.66rem;
+}
+
+.contrib-legend span:first-child {
+  margin-right: 3px;
+}
+
+.contrib-legend span:last-child {
+  margin-left: 3px;
+}
+
+.contrib-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+}
+
+.contrib-legend i[data-level="0"] {
+  background: var(--contrib-0);
+}
+
+.contrib-legend i[data-level="1"] {
+  background: var(--contrib-1);
+}
+
+.contrib-legend i[data-level="2"] {
+  background: var(--contrib-2);
+}
+
+.contrib-legend i[data-level="3"] {
+  background: var(--contrib-3);
+}
+
+.contrib-legend i[data-level="4"] {
+  background: var(--contrib-4);
+}
+
+.contrib-hint {
+  display: none;
 }
 
 /* Projects */
@@ -1641,6 +1840,27 @@ a {
     gap: 14px;
   }
 
+  .contrib-panel {
+    padding-inline: 16px;
+  }
+
+  .contrib-meta {
+    text-align: left;
+  }
+
+  .contrib-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .contrib-summary {
+    gap: 14px 28px;
+  }
+
+  .contrib-hint {
+    display: inline;
+  }
+
   .project-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1749,5 +1969,10 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .contrib-cell {
+    animation: none;
+    opacity: 1;
   }
 }

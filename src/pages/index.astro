@@ -5,9 +5,17 @@ import { DATA } from "@/data/resume";
 import { CONFIG } from "@/data/config";
 import { getSortedBlogPosts, formatDate } from "@/lib/blog";
 import { renderInline } from "@/lib/inline";
+import {
+  getContributions,
+  formatSyncDate,
+  renderContributionsSvg,
+} from "@/lib/contributions";
 
 const posts = (await getSortedBlogPosts()).slice(0, 4);
 const fieldNames = Object.fromEntries(DATA.fields.map((field) => [field.code, field.name]));
+const contributions = getContributions();
+const contributionsSvg = renderContributionsSvg(contributions);
+const githubUrl = `https://github.com/${contributions.username}`;
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 const siteBase = (Astro.site ?? DATA.url).toString().replace(/\/$/, "");
@@ -144,6 +152,66 @@ const jsonLd = JSON.stringify({
             </article>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <section id="kontribusi" class="section" aria-labelledby="kontribusi-title">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="section-cmd mono" aria-hidden="true">~/fachri $ gh contributions --year</span>
+        <div class="section-head-row">
+          <h2 id="kontribusi-title">Kontribusi GitHub.</h2>
+          <p>
+            Jejak kontribusi publik setahun terakhir di
+            <a class="text-link" href={githubUrl} target="_blank" rel="noopener noreferrer">@{contributions.username}</a>.
+          </p>
+        </div>
+      </header>
+
+      <div class="contrib-panel">
+        <div class="contrib-top">
+          <div class="contrib-summary">
+            <div class="contrib-stat">
+              <span class="contrib-num">{contributions.total}</span>
+              <span class="contrib-label mono">kontribusi setahun</span>
+            </div>
+            <div class="contrib-stat">
+              <span class="contrib-num">{contributions.currentStreak}</span>
+              <span class="contrib-label mono">streak aktif</span>
+            </div>
+            <div class="contrib-stat">
+              <span class="contrib-num">{contributions.longestStreak}</span>
+              <span class="contrib-label mono">streak terpanjang</span>
+            </div>
+          </div>
+          <div class="contrib-meta mono">
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer">github.com/{contributions.username}</a>
+            <span>sync {formatSyncDate(contributions.fetchedAt)}</span>
+          </div>
+          <div class="contrib-legend mono">
+            <span>sedikit</span>
+            <i data-level="0"></i>
+            <i data-level="1"></i>
+            <i data-level="2"></i>
+            <i data-level="3"></i>
+            <i data-level="4"></i>
+            <span>banyak</span>
+          </div>
+        </div>
+
+        <div
+          class="contrib-viewport"
+          tabindex="0"
+          role="region"
+          aria-label={`Grafik kotak kontribusi GitHub @${contributions.username}`}
+        >
+          <Fragment set:html={contributionsSvg} />
+        </div>
+
+        <div class="contrib-foot mono">
+          <span class="contrib-hint">geser ke samping untuk melihat minggu lainnya</span>
+        </div>
       </div>
     </div>
   </section>
