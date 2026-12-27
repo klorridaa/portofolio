@@ -168,13 +168,12 @@ a {
   display: grid;
   place-items: center;
   border-radius: 9px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: var(--primary);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.18);
 }
 
 .brand-text {
@@ -276,14 +275,12 @@ a {
   background: var(--primary);
   border-color: var(--primary);
   color: var(--ink);
-  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.24);
 }
 
 .btn-primary:hover {
   background: var(--primary-strong);
   border-color: var(--primary-strong);
   transform: translateY(-1px);
-  box-shadow: 0 10px 28px rgba(59, 130, 246, 0.32);
 }
 
 .btn-secondary {
@@ -317,7 +314,6 @@ a {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
-  box-shadow: 0 18px 48px rgba(3, 8, 20, 0.24);
 }
 
 /* Hero */
@@ -327,10 +323,7 @@ a {
   overflow: clip;
   padding: clamp(44px, 7vw, 92px) 0 clamp(52px, 8vw, 102px);
   border-bottom: 1px solid var(--line);
-  background:
-    radial-gradient(50% 55% at 88% 18%, rgba(34, 211, 238, 0.13), transparent 68%),
-    radial-gradient(48% 50% at 8% 12%, rgba(59, 130, 246, 0.17), transparent 70%),
-    var(--bg);
+  background: var(--bg);
 }
 
 .hero-grid {
@@ -358,7 +351,6 @@ a {
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
 }
 
 .hero h1 {
@@ -398,9 +390,6 @@ a {
 
 .hero-card {
   padding: 24px;
-  background:
-    radial-gradient(120% 90% at 80% 0%, rgba(34, 211, 238, 0.1), transparent 60%),
-    var(--card);
 }
 
 .hero-avatar-frame {
@@ -409,8 +398,7 @@ a {
   padding: 5px;
   margin-bottom: 16px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.22), 0 18px 40px rgba(3, 8, 20, 0.45);
+  background: var(--primary);
 }
 
 .hero-avatar {
@@ -484,7 +472,6 @@ a {
 
 .section--alt {
   background: var(--bg-alt);
-  box-shadow: inset 0 1px 0 rgba(34, 211, 238, 0.06);
 }
 
 .section-head {
@@ -498,7 +485,7 @@ a {
   height: 3px;
   margin-bottom: 18px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
+  background: var(--primary);
 }
 
 .section-kicker {
@@ -695,7 +682,13 @@ a {
 }
 
 .about-bio {
-  padding: clamp(22px, 3vw, 32px);
+  padding: 2px 0 2px 20px;
+  border-left: 2px solid var(--line-strong);
+  background: transparent;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 0;
 }
 
 .about-bio h3 {
@@ -725,7 +718,7 @@ a {
 .about-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 2px 26px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -735,7 +728,11 @@ a {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 16px;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
 }
 
 .fact span {
@@ -1227,9 +1224,6 @@ a {
 
 .contrib-panel {
   padding: clamp(18px, 3vw, 28px);
-  background:
-    radial-gradient(70% 60% at 100% 0%, rgba(34, 211, 238, 0.08), transparent 65%),
-    var(--card);
 }
 
 .contrib-top {
@@ -1440,13 +1434,19 @@ a {
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr);
   gap: 14px 22px;
-  padding: 18px 20px;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  padding: 18px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
 }
 
-.post-card:hover {
-  border-color: rgba(59, 130, 246, 0.6);
-  transform: translateY(-2px);
+.post-list {
+  border-bottom: 1px solid var(--line);
+}
+
+.post-card + .post-card {
+  border-top: 1px solid var(--line);
 }
 
 .post-date {
@@ -1487,10 +1487,6 @@ a {
   gap: 20px 32px;
   align-items: center;
   padding: clamp(24px, 4vw, 40px);
-  background:
-    radial-gradient(80% 120% at 0% 0%, rgba(59, 130, 246, 0.15), transparent 60%),
-    radial-gradient(70% 110% at 100% 100%, rgba(34, 211, 238, 0.1), transparent 60%),
-    var(--card);
 }
 
 .contact-email {
@@ -1588,7 +1584,7 @@ a {
   height: 3px;
   margin-bottom: 18px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
+  background: var(--primary);
 }
 
 .page-head .section-kicker {
@@ -1635,16 +1631,15 @@ a {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 14px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  padding: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
 
-.blog-item:hover {
-  border-color: rgba(59, 130, 246, 0.6);
-  transform: translateY(-2px);
+.blog-list {
+  border-bottom: 1px solid var(--line);
 }
 
 .blog-num {
@@ -2079,7 +2074,6 @@ a {
     padding: 10px var(--pad) 16px;
     border-bottom: 1px solid var(--line);
     background: var(--bg-alt);
-    box-shadow: 0 18px 40px rgba(3, 8, 20, 0.45);
   }
 
   .js .site-header.is-open .site-nav {
