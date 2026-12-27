@@ -65,7 +65,7 @@ const jsonLd = JSON.stringify({
         <span>·</span>
         <span>{post.data.author ?? DATA.name}</span>
       </p>
-      <h1>{title}</h1>
+      <h1 class="glitch-title" data-text={title}>{title}</h1>
       <p class="article-summary">{summary}</p>
     </header>
 

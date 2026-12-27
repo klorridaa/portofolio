@@ -1,12 +1,15 @@
 # Portofolio Fachri Ahsani
 
-Portofolio pribadi Fachri Ahsani — cyber security, CTF, dan web. Dibangun dengan Astro statis, tanpa framework UI dan tanpa JavaScript runtime.
+Portofolio pribadi Fachri Ahsani — cyber security, CTF, dan web. Dibangun dengan Astro statis, tanpa framework UI, dan JavaScript minimal untuk menu mobile, penanda bagian aktif, serta animasi judul.
 
 [**Live**](https://klorridaa.cc.cd/) · [GitHub](https://github.com/klorridaa/portofolio)
 
 ## Fitur
 
-- **Astro statis** — HTML + satu berkas CSS, nol JavaScript runtime.
+- **Astro statis** — HTML + satu berkas CSS + script inline kecil; tanpa React/Tailwind.
+- **Tema gelap biru/cyan** — warna `#070B14`, `#0E1626`, `#2A3F66`, `#3B82F6`, `#22D3EE`.
+- **Navigasi** — sticky navbar dengan penanda bagian aktif dan menu hamburger di HP.
+- **Animasi judul** — glitch CSS singkat saat masuk layar, hormati `prefers-reduced-motion`.
 - **Blog MDX** — konten blog dengan syntax highlighting Shiki saat build.
 - **Ringan** — dua font self-hosted (Bricolage Grotesque, JetBrains Mono), gambar dikompres, gambar non-hero lazy load.
 - **SEO** — metadata, Open Graph/Twitter card, canonical URL, JSON-LD, sitemap, robots.txt.
