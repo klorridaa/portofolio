@@ -1,0 +1,30 @@
+---
+const links = [
+  { href: "/#bidang", label: "Bidang" },
+  { href: "/#kontribusi", label: "Kontribusi" },
+  { href: "/#proyek", label: "Proyek" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/#experience", label: "Pengalaman" },
+  { href: "/#kontak", label: "Kontak" },
+];
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Fachri Ahsani — beranda">
+      <span class="brand-mark" aria-hidden="true">FA</span>
+      <span class="brand-text">fachri<span class="brand-dim">@</span>klorridaa<span class="brand-accent">:~$</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Navigasi utama">
+      {
+        links.map((link) => (
+          <a href={link.href} class="nav-link">
+            {link.label}
+          </a>
+        ))
+      }
+      <a href="/blog/" class="nav-link nav-mobile">Blog</a>
+      <a href="/#kontak" class="nav-cta nav-mobile">Kontak</a>
+    </nav>
+  </div>
+</header>

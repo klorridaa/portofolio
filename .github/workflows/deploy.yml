@@ -5,10 +5,17 @@ on:
     branches:
       - master
   workflow_dispatch:
+  schedule:
+    # Setiap hari 01:23 UTC (08:23 WIB) — build ulang + refresh data kontribusi.
+    - cron: "23 1 * * *"
 
 permissions:
-  contents: read
+  contents: write
   deployments: write
+
+concurrency:
+  group: deploy-portofolio
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -31,7 +38,25 @@ jobs:
         run: pnpm install
 
       - name: Build Astro
+        env:
+          # Pakai secret khusus bila diset; kalau tidak, token bawaan Actions.
+          GITHUB_TOKEN: ${{ secrets.GH_CONTRIBUTIONS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ vars.GITHUB_USERNAME || 'klorridaa' }}
         run: pnpm run build
+
+      - name: Commit refreshed contributions cache
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/github-contributions.json
+          if git diff --cached --quiet; then
+            echo "Data kontribusi tidak berubah"
+            exit 0
+          fi
+          git commit -m "chore: refresh GitHub contributions data"
+          git pull --rebase origin master
+          git push origin HEAD:master
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

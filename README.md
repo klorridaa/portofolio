@@ -1,33 +1,21 @@
-<div align="center">
-
 # Portofolio Fachri Ahsani
 
-Portofolio pribadi Fachri Ahsani — dibangun dengan Astro v6, React, Tailwind CSS v4, shadcn/ui, dan MDX.
+Portofolio pribadi Fachri Ahsani — cyber security, CTF, dan web. Dibangun dengan Astro statis, tanpa framework UI dan tanpa JavaScript runtime.
 
-[![Astro](https://img.shields.io/badge/Astro-v6-BC52EE?logo=astro&logoColor=white)](https://astro.build)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?logo=shadcnui&logoColor=white)](https://ui.shadcn.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
-[**Live Demo**](https://klorridaa.cc.cd/) · [GitHub](https://github.com/klorridaa/portofolio)
-
-</div>
+[**Live**](https://klorridaa.cc.cd/) · [GitHub](https://github.com/klorridaa/portofolio)
 
 ## Fitur
 
-- **Astro v6 (static output)** — HTML statis untuk konten utama, island React untuk interaktivitas.
-- **Tailwind CSS v4 + shadcn/ui** — styling dan komponen UI.
-- **Light/Dark mode** — mengikuti preferensi sistem dengan toggle manual.
-- **Blog MDX** — konten blog dengan syntax highlighting.
-- **SEO dasar** — metadata, Open Graph/Twitter card, canonical URL, sitemap, robots.txt.
-- **Cloudflare Pages-ready** — build statis (`dist/`) dengan security headers via `public/_headers`.
+- **Astro statis** — HTML + satu berkas CSS, nol JavaScript runtime.
+- **Blog MDX** — konten blog dengan syntax highlighting Shiki saat build.
+- **Ringan** — dua font self-hosted (Bricolage Grotesque, JetBrains Mono), gambar dikompres, gambar non-hero lazy load.
+- **SEO** — metadata, Open Graph/Twitter card, canonical URL, JSON-LD, sitemap, robots.txt.
+- **Cloudflare Pages** — build statis (`dist/`) dengan security headers via `public/_headers`.
 
 ## Stack
 
 - [Astro](https://astro.build)
-- [React](https://react.dev)
-- [Tailwind CSS](https://tailwindcss.com)
-- [shadcn/ui](https://ui.shadcn.com)
+- [MDX](https://docs.astro.build/en/guides/integrations-guide/mdx/)
 - [pnpm](https://pnpm.io)
 
 ## Development
@@ -38,6 +26,17 @@ Portofolio pribadi Fachri Ahsani — dibangun dengan Astro v6, React, Tailwind C
 | `pnpm dev` | Jalankan dev server (`localhost:4321`) |
 | `pnpm build` | Build produksi ke `dist/` |
 | `pnpm preview` | Preview hasil build lokal |
+| `pnpm check` | Cek tipe dan file Astro |
+
+## Kontribusi GitHub
+
+- Data kalender kontribusi diambil saat build lewat GitHub GraphQL API oleh `scripts/fetch-contributions.mjs`.
+- Hasil disimpan di `src/data/github-contributions.json` sebagai cache data terakhir.
+- Token dibaca dari environment `GITHUB_TOKEN` atau `GH_TOKEN` (tidak pernah ditulis ke kode, hasil build, atau log).
+- Username dibaca dari `GITHUB_USERNAME` / `GH_USERNAME`, default `klorridaa`.
+- Jika token tidak ada atau pengambilan gagal, build tetap jalan memakai cache terakhir.
+- Workflow `.github/workflows/deploy.yml` berjalan harian (01:23 UTC) untuk refresh data, build ulang, dan deploy.
+- Opsional: buat classic PAT dengan scope `read:user`, simpan sebagai secret `GH_CONTRIBUTIONS_TOKEN`. Tanpa itu, workflow memakai `GITHUB_TOKEN` bawaan Actions.
 
 ## Deployment (Cloudflare Pages)
 
@@ -62,13 +61,14 @@ Pastikan nama project Cloudflare Pages sesuai (`portofolio`) atau sesuaikan comm
 
 ```text
 src/
-├── components/       # Komponen UI/React islands
+├── components/       # Komponen Astro bersama (header, footer, daftar blog)
 ├── content/blog/     # Post blog (MDX)
 ├── data/             # Data profil & konfigurasi situs
 ├── layouts/          # Layout Astro
+├── lib/              # Util blog dan markdown sebaris
 ├── pages/            # Routing halaman
 └── styles/           # Global CSS
-public/               # Aset statis (gambar, favicon, robots, _headers)
+public/               # Aset statis (gambar, font, favicon, robots, _headers)
 ```
 
 ## Lisensi

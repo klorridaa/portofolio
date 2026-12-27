@@ -3,9 +3,7 @@ export const prerender = true;
 import Layout from "@/layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
 import { DATA } from "@/data/resume";
-import { formatDate } from "@/lib/utils";
-import { mdxComponents } from "@/mdx-components";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { formatDate } from "@/lib/blog";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -55,84 +53,47 @@ const jsonLd = JSON.stringify({
   description={summary}
   image={image}
   canonicalURL={postUrl}
+  type="article"
 >
-  <section id="blog">
+  <article class="wrap page-section article-wrap">
     <script is:inline type="application/ld+json" set:html={jsonLd} />
-    <div class="flex justify-start gap-4 items-center">
-      <a
-        href="/blog"
-        class="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 mb-6 group"
-        aria-label="Back to Blog"
-      >
-        <ChevronLeft
-          className="size-3 group-hover:-translate-x-px transition-transform"
-        />
-        Back to Blog
-      </a>
-    </div>
-    <div class="flex flex-col gap-4">
-      <h1
-        class="title font-semibold text-3xl md:text-4xl tracking-tighter leading-tight"
-      >
-        {title}
-      </h1>
-      <p class="text-sm text-muted-foreground">
-        {formatDate(publishedAt)}
+    <a class="back-link mono" href="/blog/">Kembali ke blog</a>
+
+    <header class="article-head">
+      <p class="article-meta mono">
+        <time datetime={publishedAt}>{formatDate(publishedAt)}</time>
+        <span>·</span>
+        <span>{post.data.author ?? DATA.name}</span>
       </p>
-    </div>
-    <div class="my-6 flex w-full items-center">
-      <div
-        class="flex-1 h-px bg-border"
-        style="mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);"
-      >
-      </div>
-    </div>
-    <article
-      class="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert"
-    >
-      <Content components={mdxComponents} />
-    </article>
+      <h1>{title}</h1>
+      <p class="article-summary">{summary}</p>
+    </header>
 
-    <nav class="mt-12 pt-8 max-w-2xl">
-      <div class="flex flex-col sm:flex-row justify-between gap-4">
-        {
-          previousPost ? (
-            <a
-              href={`/blog/${previousPost.id}`}
-              class="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors"
-            >
-              <span class="flex items-center gap-1 text-xs text-muted-foreground">
-                <ChevronLeft className="size-3" />
-                Previous
-              </span>
-              <span class="text-sm font-medium group-hover:text-foreground transition-colors whitespace-normal wrap-break-word">
-                {previousPost.data.title}
-              </span>
-            </a>
-          ) : (
-            <div class="hidden sm:block flex-1" />
-          )
-        }
+    <div class="prose">
+      <Content />
+    </div>
 
-        {
-          nextPost ? (
-            <a
-              href={`/blog/${nextPost.id}`}
-              class="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors text-right"
-            >
-              <span class="flex items-center justify-end gap-1 text-xs text-muted-foreground">
-                Next
-                <ChevronRight className="size-3" />
-              </span>
-              <span class="text-sm font-medium group-hover:text-foreground transition-colors whitespace-normal wrap-break-word">
-                {nextPost.data.title}
-              </span>
-            </a>
-          ) : (
-            <div class="hidden sm:block flex-1" />
-          )
-        }
-      </div>
+    <nav class="post-nav" aria-label="Navigasi antar tulisan">
+      {
+        previousPost ? (
+          <a class="post-nav-link" href={`/blog/${previousPost.id}/`}>
+            <span class="mono">Previous</span>
+            <strong>{previousPost.data.title}</strong>
+          </a>
+        ) : (
+          <span class="post-nav-spacer" aria-hidden="true" />
+        )
+      }
+      {
+        nextPost ? (
+          <a class="post-nav-link post-nav-next" href={`/blog/${nextPost.id}/`}>
+            <span class="mono">Next</span>
+            <strong>{nextPost.data.title}</strong>
+          </a>
+        ) : (
+          <span class="post-nav-spacer" aria-hidden="true" />
+        )
+      }
     </nav>
-  </section>
+  </article>
 </Layout>

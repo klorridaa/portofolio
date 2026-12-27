@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import BlogList from "@/components/BlogList";
+import BlogList from "@/components/BlogList.astro";
 import { BLOG_PAGE_SIZE, getBlogPageData, getSortedBlogPosts } from "@/lib/blog";
 
 export async function getStaticPaths() {
@@ -24,7 +24,6 @@ const { posts, allPostsCount, pagination, pageSize } = await getBlogPageData(pag
   description="Refleksi pribadi saya tentang Cyber Security, kehidupan, dan topik lainnya."
 >
   <BlogList
-    client:load
     posts={posts}
     allPostsCount={allPostsCount}
     pagination={pagination}

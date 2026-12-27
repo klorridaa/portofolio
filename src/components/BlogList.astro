@@ -1,0 +1,91 @@
+---
+import { formatDate } from "@/lib/blog";
+
+interface Post {
+  id: string;
+  title: string;
+  summary: string;
+  publishedAt: string;
+}
+
+interface Pagination {
+  page: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
+interface Props {
+  posts: Post[];
+  allPostsCount: number;
+  pagination: Pagination;
+  pageSize: number;
+}
+
+const { posts, allPostsCount, pagination, pageSize } = Astro.props;
+const pageHref = (page: number) =>
+  page <= 1 ? "/blog/" : `/blog/page/${page}/`;
+---
+
+<section class="page-section">
+  <div class="wrap blog-wrap">
+    <header class="page-head">
+      <span class="section-cmd mono" aria-hidden="true">~/fachri $ ls blog/</span>
+      <h1>
+        Blog
+        <span class="count mono">{allPostsCount} posts</span>
+      </h1>
+      <p>Refleksi pribadi saya tentang Cyber Security, kehidupan, dan topik lainnya.</p>
+    </header>
+
+    {
+      posts.length > 0 ? (
+        <div class="blog-list">
+          {posts.map((post, index) => {
+            const number = (pagination.page - 1) * pageSize + index + 1;
+            return (
+              <article class="blog-item">
+                <span class="blog-num mono" aria-hidden="true">
+                  {String(number).padStart(2, "0")}
+                </span>
+                <div class="blog-item-body">
+                  <h2>
+                    <a href={`/blog/${post.id}/`}>{post.title}</a>
+                  </h2>
+                  <p class="blog-item-summary">{post.summary}</p>
+                  <time class="blog-item-date mono" datetime={post.publishedAt}>
+                    {formatDate(post.publishedAt)}
+                  </time>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <p>Belum ada tulisan.</p>
+      )
+    }
+
+    {
+      pagination.totalPages > 1 && (
+        <nav class="pagination" aria-label="Halaman blog">
+          <span class="mono pagination-count">
+            Halaman {pagination.page} dari {pagination.totalPages}
+          </span>
+          <div class="pagination-links">
+            {pagination.hasPreviousPage ? (
+              <a href={pageHref(pagination.page - 1)}>Previous</a>
+            ) : (
+              <span class="is-disabled" aria-disabled="true">Previous</span>
+            )}
+            {pagination.hasNextPage ? (
+              <a href={pageHref(pagination.page + 1)}>Next</a>
+            ) : (
+              <span class="is-disabled" aria-disabled="true">Next</span>
+            )}
+          </div>
+        </nav>
+      )
+    }
+  </div>
+</section>
