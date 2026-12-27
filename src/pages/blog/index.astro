@@ -1,14 +1,16 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import BlogList from "@/components/BlogList";
+import BlogList from "@/components/BlogList.astro";
 import { getBlogPageData } from "@/lib/blog";
 
 const { posts, allPostsCount, pagination, pageSize } = await getBlogPageData(1);
 ---
 
-<Layout title="Blog" description="Thoughts on software development, life, and more.">
+<Layout
+  title="Blog"
+  description="Refleksi pribadi saya tentang Cyber Security, kehidupan, dan topik lainnya."
+>
   <BlogList
-    client:load
     posts={posts}
     allPostsCount={allPostsCount}
     pagination={pagination}

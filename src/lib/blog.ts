@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { paginate, normalizePage } from "@/lib/pagination";
 
-export const BLOG_PAGE_SIZE = 5;
+export const BLOG_PAGE_SIZE = 4;
 
 type BlogPost = CollectionEntry<"blog">;
 
@@ -28,9 +28,22 @@ export async function getBlogPageData(pageParam?: string | number) {
     posts: items.map((post) => ({
       id: post.id,
       title: post.data.title,
+      summary: post.data.summary,
       publishedAt: post.data.publishedAt,
+      author: post.data.author,
     })),
     pagination,
     pageSize: BLOG_PAGE_SIZE,
   };
+}
+
+const MONTHS = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+];
+
+export function formatDate(date: string): string {
+  const d = new Date(date);
+  if (Number.isNaN(d.getTime())) return date;
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }

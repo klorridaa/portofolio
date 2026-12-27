@@ -10,31 +10,33 @@ Pernah kepikiran pengin ngobrol cepat dengan teman atau keluarga tanpa harus buk
 
 Cukup buka websitenya di dua perangkat, bagikan kode 4 karakter, dan percakapan langsung tersambung. Tidak perlu daftar akun, tidak perlu install aplikasi, dan tidak ada server audio sendiri — suara mengalir langsung peer-to-peer antar perangkat.
 
-- **Demo online:** https://klorridaa.github.io/walkie/
-- **Repository GitHub:** https://github.com/klorridaa/walkie
+- **Demo online:** [Buka Walkie di browser](https://klorridaa.github.io/walkie/)
+- **Repository GitHub:** [klorridaa/walkie](https://github.com/klorridaa/walkie)
 
 ## Tampilan Aplikasi
 
-<div className="my-6 grid grid-cols-2 gap-4">
-  <figure className="m-0">
+<div class="figure-grid">
+  <figure>
     <img
       src="/photos/walkie-home.jpg"
       alt="Layar awal Walkie menampilkan kode 4 karakter dan kolom kode lawan"
-      className="w-full h-auto rounded-xl border border-border"
+      width="600"
+      height="1298"
+      loading="lazy"
+      decoding="async"
     />
-    <figcaption className="mt-2 text-center text-xs text-muted-foreground">
-      Layar awal — kode 4 karakter & kolom kode lawan
-    </figcaption>
+    <figcaption>Layar awal — kode 4 karakter &amp; kolom kode lawan</figcaption>
   </figure>
-  <figure className="m-0">
+  <figure>
     <img
       src="/photos/walkie-call.jpg"
       alt="Layar panggilan Walkie saat terhubung dengan indikator sinyal, timer, spektrum, dan tombol Mute, Speaker, Tutup"
-      className="w-full h-auto rounded-xl border border-border"
+      width="600"
+      height="1298"
+      loading="lazy"
+      decoding="async"
     />
-    <figcaption className="mt-2 text-center text-xs text-muted-foreground">
-      Layar panggilan — status terhubung, timer, spektrum & kontrol
-    </figcaption>
+    <figcaption>Layar panggilan — status terhubung, timer, spektrum &amp; kontrol</figcaption>
   </figure>
 </div>
 
@@ -93,7 +95,7 @@ Struktur kode utamanya:
 
 ## Cara Pakai
 
-1. Buka aplikasi di dua perangkat (HP atau laptop) lewat HTTPS: https://klorridaa.github.io/walkie/
+1. Buka [aplikasi Walkie](https://klorridaa.github.io/walkie/) di dua perangkat (HP atau laptop) lewat HTTPS.
 2. Perangkat A menyalin kode 4 karakternya lalu mengirimkannya ke perangkat B (atau sebaliknya).
 3. Perangkat B mengetik kode tersebut di kolom **Kode lawan** lalu menekan **Hubungkan**.
 4. Perangkat A otomatis berpindah ke layar panggilan; izinkan akses mikrofon bila diminta. Begitu juga perangkat B.
@@ -130,5 +132,5 @@ Build memakai `output: "export"` dengan `basePath` dan `assetPrefix` `/walkie` (
 
 ---
 
-**Repository:** https://github.com/klorridaa/walkie  
-**Demo:** https://klorridaa.github.io/walkie/
+**Repository:** [klorridaa/walkie di GitHub](https://github.com/klorridaa/walkie)  
+**Demo:** [Walkie di GitHub Pages](https://klorridaa.github.io/walkie/)
